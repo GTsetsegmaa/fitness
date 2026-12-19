@@ -21,6 +21,8 @@ services:
 
   # One-off job: apply any new migrations in drizzle/, then exit.
   # Uses the Dockerfile's "build" stage, which has drizzle-kit and the source code.
+  # Also where you create the login or reset its password:
+  #   docker compose run --rm migrate npm run user:create -- you@example.com "Your Name"
   migrate:
     build:
       context: .
@@ -28,6 +30,7 @@ services:
     command: ["npx", "drizzle-kit", "migrate"]
     environment:
       DATABASE_URL: postgres://fitness:${POSTGRES_PASSWORD}@db:5432/fitness
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in .env (copy .env.example)}
     depends_on:
       db:
         condition: service_healthy
@@ -37,6 +40,8 @@ services:
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://fitness:${POSTGRES_PASSWORD}@db:5432/fitness
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in .env (copy .env.example)}
+      BETTER_AUTH_URL: https://${DOMAIN:-localhost}
     expose:
       - "3000"
     depends_on:

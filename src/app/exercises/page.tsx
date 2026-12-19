@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { connection } from "next/server";
 import { Suspense } from "react";
 import { ExerciseList, ExerciseListSkeleton } from "@/components/exercise-list";
 import { getDb } from "@/db";
 import { listExercises } from "@/db/queries/exercises";
+import { requireUser } from "@/lib/current-user";
 
 export const metadata: Metadata = { title: "Exercises · Fitness" };
 
@@ -28,7 +28,9 @@ export default function ExercisesPage() {
 }
 
 async function Exercises() {
-  await connection(); // defer to request time: this data lives in the database
+  // Checks the session against the database (and reads the request, so this runs at request
+  // time, not at build time). Logged out: redirects to /login.
+  await requireUser();
   const exercises = await listExercises(getDb());
   return <ExerciseList exercises={exercises} />;
 }

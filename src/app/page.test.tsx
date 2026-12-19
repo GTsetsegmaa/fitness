@@ -1,6 +1,9 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import Home from "./page";
+
+// <Account> reads the session on the server; its markup is tested in account-bar.test.tsx.
+vi.mock("./account", () => ({ Account: () => null }));
 
 // Find things the way a user would (headings, button labels), not by CSS classes,
 // so a redesign doesn't break the test unless the behavior changes.

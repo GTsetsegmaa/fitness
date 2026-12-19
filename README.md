@@ -38,5 +38,5 @@ npm run check                 # lint + typecheck + tests (CI runs these on every
 npm run test:watch            # rerun tests on save
 npx playwright install chromium   # once
 npm run test:e2e              # end-to-end: a phone-sized browser against a production build
-                              # (needs the db running; adds an e2e@example.test login to it)
+                              # (needs the db running; uses a temporary e2e@example.test login)
 ```

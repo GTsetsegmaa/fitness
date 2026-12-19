@@ -52,9 +52,9 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: 1
       DATABASE_URL: postgres://fitness:fitness@localhost:5432/fitness
-      # Only signs cookies for this throwaway CI database. Not used anywhere else.
-      BETTER_AUTH_SECRET: ci-only-throwaway-secret-0123456789abcdef
     steps:
+      # A fresh random secret per run, so none is written in the repo.
+      - run: echo "BETTER_AUTH_SECRET=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:

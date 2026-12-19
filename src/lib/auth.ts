@@ -53,15 +53,26 @@ let auth: Auth | undefined;
  */
 export function getAuth(): Auth {
   if (!auth) {
-    const secret = process.env.BETTER_AUTH_SECRET;
-    if (!secret) {
-      throw new Error(
-        "BETTER_AUTH_SECRET is not set. Add it to .env (see .env.example): openssl rand -base64 32",
-      );
-    }
+    const secret = checkSecret(process.env.BETTER_AUTH_SECRET);
     auth = createAuth(getDb(), { secret, baseURL: process.env.BETTER_AUTH_URL });
   }
   return auth;
+}
+
+/**
+ * Refuses a missing, short or placeholder secret. The placeholder in .env.example is public, and
+ * anyone who knows the secret can forge a login cookie.
+ */
+export function checkSecret(secret: string | undefined): string {
+  const fix = "Generate one with `openssl rand -base64 32` and put it in .env (see .env.example).";
+  if (!secret) throw new Error(`BETTER_AUTH_SECRET is not set. ${fix}`);
+  if (secret.includes("change-me")) {
+    throw new Error(`BETTER_AUTH_SECRET is still the placeholder from .env.example. ${fix}`);
+  }
+  if (secret.length < 32) {
+    throw new Error(`BETTER_AUTH_SECRET is too short (needs 32+ characters). ${fix}`);
+  }
+  return secret;
 }
 
 /**

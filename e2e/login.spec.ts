@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
-import { TEST_USER } from "./test-user";
+import { TEST_USER, testPassword } from "./test-user";
 
-async function logIn(page: Page, password = TEST_USER.password) {
+async function logIn(page: Page, password = testPassword()) {
   await page.getByLabel("Email").fill(TEST_USER.email);
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Log in" }).click();
@@ -15,7 +15,7 @@ test("logged out: every page sends you to the login page", async ({ page }) => {
 
 test("a wrong password shows an error", async ({ page }) => {
   await page.goto("/login");
-  await logIn(page, "definitely-not-the-password");
+  await logIn(page, `wrong-${testPassword()}`);
   // filter(): Next.js has its own (empty) role="alert" element that announces page changes.
   await expect(
     page.getByRole("alert").filter({ hasText: "Wrong email or password." }),

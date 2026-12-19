@@ -14,7 +14,15 @@ export type CurrentUser = { id: string; name: string; email: string };
  * Reads the request headers, so call it inside a <Suspense> boundary.
  */
 export async function requireUser(): Promise<CurrentUser> {
-  const session = await getAuth().api.getSession({ headers: await headers() });
+  // Read the request first. During `next build` this is where prerendering stops, before
+  // anything needs the database or BETTER_AUTH_SECRET.
+  const requestHeaders = await headers();
+  const session = await getAuth().api.getSession({
+    headers: requestHeaders,
+    // A server component can't set cookies, so extending the session here would move the expiry
+    // in the database but not in the browser. <SessionRefresher> does it over HTTP instead.
+    query: { disableRefresh: true },
+  });
   if (!session) redirect("/login");
 
   // Hand back only what pages need, never the session token.

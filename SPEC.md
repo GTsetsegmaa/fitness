@@ -33,18 +33,18 @@ Values are stored metric at full precision. They're converted to lb / mi / min-p
 - `exercises`: name, kind (`strength | cardio`)
 - `routines`: name, `position` (its place in the rotation)
 - `routine_exercises`: routine, exercise, order, target sets/reps
-- `sessions`: routine (nullable), started/finished time, notes, `source` (`manual | strava`), `external_id`
-- `sets`: session, exercise, order, reps + weight (strength) or duration + distance (cardio), RPE
+- `workouts`: routine (nullable), started/finished time, notes, `source` (`manual | strava`), `external_id`. (Called `workouts`, not `sessions`, because Better Auth's login sessions live in `auth_sessions`.)
+- `sets`: workout, exercise, order, reps + weight (strength) or duration + distance (cardio), RPE
 - `body_metrics`: date, bodyweight, measurements (JSON)
-- **Next workout** = the routine with the next `position` after your last finished session's routine, wrapping back to the start.
+- **Next workout** = the routine with the next `position` after your last finished workout's routine, wrapping back to the start.
 - **PRs** are computed by queries: heaviest weight at each rep count, estimated 1RM (Epley formula), fastest pace for each distance.
 
 ## Milestones (each one ends with something you can open on your phone)
 0. **Walking skeleton (day 1–2):** scaffold Next.js, push to GitHub, deploy "Hello" to the VPS over HTTPS with your domain.
-1. **Log a workout (week 1):** login, an exercise list, start a session, add sets, finish. History list.
+1. **Log a workout (week 1):** login, an exercise list, start a workout, add sets, finish. History list.
 2. **Rotation + overload (week 2):** build routines in order, a "Next up" home screen, last-time numbers shown inline.
 3. **Progress (week 3):** PR detection with a 🎉 badge, per-exercise charts, body-metrics log and chart.
-4. **Strava import:** OAuth connect, backfill past activities, webhook for new ones, mapped to cardio sessions.
+4. **Strava import:** OAuth connect, backfill past activities, webhook for new ones, mapped to cardio workouts.
 5. **Offline-first PWA:** installable app, local outbox, sync when back online, conflict handling.
 6. **Grow:** open sign-ups, a per-user unit preference (metric option), export to CSV.
 

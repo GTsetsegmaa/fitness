@@ -7,18 +7,21 @@ portfolio project. What we're building: `SPEC.md`. How we build it: `docs/workfl
 
 ## Stack
 - Next.js 16 (App Router, `src/`, `output: "standalone"`), React 19, TypeScript, Tailwind CSS 4
-- Tests: Vitest + React Testing Library (jsdom). Playwright for end-to-end tests, from Milestone 1
+- Tests: Vitest + React Testing Library (jsdom). Playwright for end-to-end tests (`e2e/`)
 - Deploy: Docker Compose (`app` + `caddy`, plus Postgres from Milestone 1) on a VPS
-- Planned: PostgreSQL + Drizzle ORM, Better Auth, Recharts, shadcn/ui
+- PostgreSQL + Drizzle ORM, Better Auth (email + password, sign-up disabled)
+- Planned: Recharts, shadcn/ui
 
 ## Commands
 - First time: `cp .env.example .env` and set a password (letters and digits only)
 - `docker compose up -d db`: start Postgres on localhost:5432 (the system Postgres service is disabled on this machine)
 - `npm run db:migrate`: apply migrations in `drizzle/` to the database in `DATABASE_URL`
 - `npm run db:generate`: create a migration after editing `src/db/schema.ts`. Read the SQL before committing.
+- `npm run user:create -- <email> "<name>"`: create the login, or reset its password
 - `npm run dev`: dev server at http://localhost:3000
 - `npm run check`: lint + typecheck + tests. **Must pass before any change is called done.**
 - `npm run test:watch`: rerun tests on save
+- `npm run test:e2e`: Playwright against a production build (needs the db; `npx playwright install chromium` once)
 - `npm run build`: production build
 - `docker compose up -d --build`: full stack at https://localhost
 
@@ -38,6 +41,8 @@ portfolio project. What we're building: `SPEC.md`. How we build it: `docs/workfl
 - **Pages that read the database:** put the query in an async component that calls
   `await connection()`, wrapped in `<Suspense>` (Cache Components is on). Keep the rendering in a
   synchronous component that takes props, so React Testing Library can test it.
+- **Auth:** every server component, server action and route handler that touches user data calls
+  `requireUser()` (`src/lib/current-user.ts`). `src/proxy.ts` only checks that a cookie exists.
 - **Mobile first:** design for a phone at the gym. Large tap targets, few taps per logged set.
 
 ## Workflow

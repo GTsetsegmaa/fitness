@@ -14,7 +14,7 @@ You need Node 24 and Docker.
 ```bash
 npm ci
 cp .env.example .env          # then set POSTGRES_PASSWORD (and the same password in DATABASE_URL)
-docker compose up -d db       # Postgres on localhost:5433
+docker compose up -d db       # Postgres on localhost:5432
 npm run db:migrate            # create tables and the starter exercises
 npm run dev                   # http://localhost:3000
 ```

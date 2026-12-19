@@ -13,7 +13,7 @@ portfolio project. What we're building: `SPEC.md`. How we build it: `docs/workfl
 
 ## Commands
 - First time: `cp .env.example .env` and set a password (letters and digits only)
-- `docker compose up -d db`: start Postgres (host port **5433**, so it doesn't clash with a system Postgres)
+- `docker compose up -d db`: start Postgres on localhost:5432 (the system Postgres service is disabled on this machine)
 - `npm run db:migrate`: apply migrations in `drizzle/` to the database in `DATABASE_URL`
 - `npm run db:generate`: create a migration after editing `src/db/schema.ts`. Read the SQL before committing.
 - `npm run dev`: dev server at http://localhost:3000
